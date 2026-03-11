@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.github.itsdukey.banktoggles'
+version = '1.0'
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven { url = 'https://repo.runelite.net' }
+}
+
+dependencies {
+    compileOnly group: 'net.runelite', name: 'client', version: 'latest.release'
+    compileOnly group: 'net.runelite', name: 'runelite-api', version: 'latest.release'
+
+    compileOnly group: 'org.projectlombok', name: 'lombok', version: '1.18.24'
+    annotationProcessor group: 'org.projectlombok', name: 'lombok', version: '1.18.24'
+
+    testImplementation group: 'net.runelite', name: 'client', version: 'latest.release'
+    testImplementation group: 'net.runelite', name: 'runelite-api', version: 'latest.release'
+    testImplementation group: 'ch.qos.logback', name: 'logback-classic', version: '1.2.11'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.release.set(11)
+}
