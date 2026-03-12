@@ -102,4 +102,12 @@ public interface BankTogglesConfig extends Config
             position = 12
     )
     default boolean hideSearch() { return false; }
+
+    @ConfigItem(
+            keyName = "showResetButton",
+            name = "Show Reset Button In Bank",
+            description = "Shows the custom Reset Toggles icon button in the bank",
+            position = 13
+    )
+    default boolean showResetButton() { return false; } // false means it is hidden by default!
 }
